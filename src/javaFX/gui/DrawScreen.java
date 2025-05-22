@@ -13,6 +13,8 @@ import javafx.stage.Screen;
 public class DrawScreen extends Canvas {
 
     private GraphicsContext gtx;
+    private double screenWidth;
+    private double screenHeight;
 
     private int amount_particles = 0;
     private final int particles_per_click = 1000;
@@ -30,6 +32,8 @@ public class DrawScreen extends Canvas {
 
     private void init() {
         Rectangle2D screenBounds = Screen.getPrimary().getBounds();
+        this.screenWidth = screenBounds.getWidth();
+        this.screenHeight = screenBounds.getHeight();
         this.setWidth(screenBounds.getWidth());
         this.setHeight(screenBounds.getHeight());
         gtx = this.getGraphicsContext2D();
@@ -61,8 +65,8 @@ public class DrawScreen extends Canvas {
                 t.schedule(new TimerTask() {
                     @Override
                     public void run() {
-                        int x = 1 + (int) (Math.random() * ((2560 - 1) + 10));
-                        int y = 1 + (int) (Math.random() * ((1440 - 1) + 10));
+                        int x = 1 + (int) (Math.random() * ((screenWidth - 1) + 10));
+                        int y = 1 + (int) (Math.random() * ((screenHeight - 1) + 10));
                         attractor.setX(x);
                         attractor.setY(y);
                     }
