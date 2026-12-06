@@ -1,9 +1,7 @@
 package javaFX.domain;
 import javaFX.staticMethods.Vec;
-import javafx.geometry.Rectangle2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
-import javafx.stage.Screen;
 import java.util.Random;
 
 public class Particle {
@@ -60,19 +58,17 @@ public class Particle {
         }
     }
 
-    public void update() {
+    /** width/height: the size of the canvas the particle moves on (passed in, so no screen lookup per particle) */
+    public void update(double width, double height) {
         pos.add(vel);
-
-        Rectangle2D primaryScreenBounds = Screen.getPrimary().getVisualBounds();
-
 
         if (pos.getX() <= 20) {
             //pos.setX(20);
             vel.touchObject();
         }
 
-        if (pos.getX() >= primaryScreenBounds.getWidth() - 10) {
-            //pos.setX(primaryScreenBounds.getWidth() - 20);
+        if (pos.getX() >= width - 10) {
+            //pos.setX(width - 20);
             vel.touchObject();
         }
 
@@ -81,8 +77,8 @@ public class Particle {
             vel.touchObject();
         }
 
-        if (pos.getY() >= primaryScreenBounds.getHeight() - 10) {
-            //pos.setY(primaryScreenBounds.getHeight() - 50);
+        if (pos.getY() >= height - 10) {
+            //pos.setY(height - 50);
             vel.touchObject();
         }
 

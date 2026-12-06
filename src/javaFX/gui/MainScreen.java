@@ -1,5 +1,4 @@
 package javaFX.gui;
-import javaFX.physicsfx.PhysicsFX;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -13,15 +12,18 @@ public class MainScreen extends BorderPane {
     private Timeline gameLoop;
     private final DrawScreen center;
 
-    public MainScreen(PhysicsFX main) {
+    public MainScreen(double width, double height) {
         //main variables
-        this.center = new DrawScreen();
+        this.center = new DrawScreen(width, height);
         setCenter();
         runGameLoop();
     }
 
     private void setCenter() {
         this.setCenter(center);
+        // the canvas always has the window's real size (fullscreen, ESC, resize, other monitor)
+        center.widthProperty().bind(this.widthProperty());
+        center.heightProperty().bind(this.heightProperty());
     }
 
     private void runGameLoop() {
@@ -37,6 +39,7 @@ public class MainScreen extends BorderPane {
 
     public void stopGameLoop() {
         gameLoop.stop();
+        center.stop();
     }
 
 }
